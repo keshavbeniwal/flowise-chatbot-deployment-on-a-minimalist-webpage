@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keshav's chatbot</title>
+
+  <!-- ============================================
+       CSS LIVES HERE — inside <style> tags
+       Everything inside here controls how the
+       page LOOKS. HTML = structure, CSS = style.
+  ============================================ -->
+  <style>
+
+    /* ----------------------------------------
+       UNIVERSAL RESET
+       Browsers add default spacing to everything.
+       This removes it so WE control all spacing.
+       * means "apply to every single element"
+    ---------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ----------------------------------------
+       BODY — the whole page
+       font-family : what font to use
+       background  : page background color
+       color       : default text color
+       line-height : space between lines of text
+    ---------------------------------------- */
+    body {
+      font-family: Georgia, serif;
+      background-color: #0f2be0;
+      color: #222222;
+      line-height: 1.8;
+    }
+
+    /* ----------------------------------------
+       HEADER — the top banner
+       background  : dark background color
+       color       : white text
+       padding     : space INSIDE the element
+                     (top/bottom  left/right)
+       text-align  : center all text inside
+    ---------------------------------------- */
+    header {
+      background-color: #1a1a2e;
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 42px;
+      letter-spacing: 2px;        /* space between letters */
+    }
+
+    header p {
+      font-size: 16px;
+      color: #a0a0c0;             /* slightly muted color */
+      margin-top: 8px;
+    }
+
+    /* ----------------------------------------
+       NAVIGATION BAR
+       display: flex  = put items side by side
+       gap            = space between each item
+       justify-content: center = center them
+    ---------------------------------------- */
+    nav {
+      background-color: #16213e;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 14px 20px;
+    }
+
+    /* Styling the links inside nav */
+    nav a {
+      color: #e0e0ff;
+      text-decoration: none;      /* removes the underline */
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* What happens when you HOVER over a nav link */
+    nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* ----------------------------------------
+       MAIN CONTENT AREA
+       max-width   : never wider than 700px
+       margin auto : center it on the page
+       padding     : breathing room on the sides
+    ---------------------------------------- */
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* ----------------------------------------
+       BLOG POST CARD
+       Each article is a "card" with a white
+       background, rounded corners, and a shadow
+    ---------------------------------------- */
+    .post-card {
+      background-color: #ffffff;
+      border-radius: 8px;          /* rounded corners */
+      padding: 30px;
+      margin-bottom: 30px;         /* space between cards */
+
+      /* box-shadow: x-offset y-offset blur color */
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ----------------------------------------
+       POST CATEGORY TAG
+       The small coloured label above the title
+       display: inline-block = lets us add padding
+    ---------------------------------------- */
+    .post-tag {
+      display: inline-block;
+      background-color: #e8f4fd;
+      color: #1a6fa3;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+      padding: 3px 10px;
+      border-radius: 99px;         /* pill shape */
+      margin-bottom: 10px;
+    }
+
+    /* ----------------------------------------
+       POST TITLE
+       font-size   : how big the text is
+       color       : dark color for headings
+       margin      : space outside the element
+    ---------------------------------------- */
+    .post-card h2 {
+      font-size: 24px;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    /* ----------------------------------------
+       POST META — date and read time
+       color: muted grey for secondary info
+    ---------------------------------------- */
+    .post-meta {
+      font-size: 13px;
+      color: #888888;
+      font-family: Arial, sans-serif;
+      margin-bottom: 14px;
+    }
+
+    /* ----------------------------------------
+       POST BODY TEXT
+    ---------------------------------------- */
+    .post-card p {
+      font-size: 16px;
+      color: #444444;
+      margin-bottom: 16px;
+    }
+
+    /* ----------------------------------------
+       READ MORE LINK
+       display: inline-block  = allows padding
+       border-bottom          = underline effect
+    ---------------------------------------- */
+    .read-more {
+      display: inline-block;
+      color: #1a6fa3;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      border-bottom: 2px solid #1a6fa3;
+      padding-bottom: 2px;
+    }
+
+    .read-more:hover {
+      color: #0d4f7a;
+      border-bottom-color: #0d4f7a;
+    }
+
+    /* ----------------------------------------
+       SIDEBAR
+       A small info box on the side
+    ---------------------------------------- */
+    .sidebar-box {
+      background-color: #1a1a2e;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+
+    .sidebar-box h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #a0a0ff;
+    }
+
+    .sidebar-box ul {
+      list-style: none;            /* removes bullet points */
+      padding: 0;
+    }
+
+    .sidebar-box ul li {
+      padding: 6px 0;
+      border-bottom: 1px solid #2a2a4e;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ----------------------------------------
+       FOOTER
+    ---------------------------------------- */
+    footer {
+      background-color: #1a1a2e;
+      color: #a0a0c0;
+      text-align: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Keshav's Blog</h1>
+    <p>Thoughts on web development, chat bot</p>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#">🏠 Home</a>
+    <a href="#">👤 About</a>
+    <a href="#">💻 Projects</a>
+    <a href="#">📬 Contact</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- BLOG POST 1 -->
+    <article class="post-card">
+      <!--
+        class="post-card" connects this HTML element
+        to the .post-card rule in the CSS above.
+        That's how CSS knows what to style!
+      -->
+      <span class="post-tag">Web Dev</span>
+      <h2>I just built my first webpage</h2>
+      <div class="post-meta">📅 January 10, 2025 &nbsp;·&nbsp; ⏱ 2 min read</div>
+      <p>
+        Today I wrote my very first HTML file. It had headings, paragraphs,
+        an image, and a table. It looked horrible but I built it from scratch
+        and that felt incredible.
+      </p>
+      <p>
+        The most confusing part was understanding why we need
+        <code>&lt;!DOCTYPE html&gt;</code> at the top. Turns out it just
+        tells the browser which version of HTML you're using.
+      </p>
+      <a href="#" class="read-more">Read more →</a>
+    </article>
+
+    <!-- BLOG POST 2 -->
+    <article class="post-card">
+      <span class="post-tag">Web Dev</span>
+      <h2>Multi-page sites and file paths</h2>
+      <div class="post-meta">📅 January 14, 2025 &nbsp;·&nbsp; ⏱ 3 min read</div>
+      <p>
+        Level 2 was all about linking multiple HTML pages together.
+        I kept breaking the nav links until I understood what
+        <code>../</code> actually means — go up one folder.
+      </p>
+      <p>
+        Once that clicked, everything made sense. Folder structure
+        is everything in web development.
+      </p>
+      <a href="#" class="read-more">Read more →</a>
+    </article>
+
+    <!-- BLOG POST 3 -->
+    <article class="post-card">
+      <span class="post-tag">CSS</span>
+      <h2>CSS finally makes sense to me</h2>
+      <div class="post-meta">📅 January 18, 2025 &nbsp;·&nbsp; ⏱ 4 min read</div>
+      <p>
+        I always thought CSS was just colors and fonts. But today I learned
+        about the box model — every element is a box with margin, border,
+        padding, and content inside it.
+      </p>
+      <p>
+        Once I understood that, spacing stopped being a mystery.
+        I could finally control exactly where things go on the page.
+      </p>
+      <a href="#" class="read-more">Read more →</a>
+    </article>
+
+    <!-- SIDEBAR BOX -->
+    <aside class="sidebar-box">
+      <h3>📚 Topics I'm Learning</h3>
+      <ul>
+        <li>✅ HTML basics</li>
+        <li>✅ Multi-page sites</li>
+        <li>⏳ CSS styling ← you are here</li>
+        <li>🔜 Responsive design</li>
+        <li>🔜 JavaScript</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with ❤️ by Keshav &mdash; Kota, India &mdash; 2026</p>
+  </footer>
+
+</body>
+</html>
