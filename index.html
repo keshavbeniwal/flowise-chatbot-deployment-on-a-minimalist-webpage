@@ -236,7 +236,13 @@
 </head>
 
 <body>
-
+  <script type="module">
+    import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
+    Chatbot.init({
+        chatflowid: "73450c0c-2870-4179-b75a-a4bfd6710fb4",
+        apiHost: "https://cloud.flowiseai.com",
+    })
+</script>
   <!-- HEADER -->
   <header>
     <h1>Keshav's Blog</h1>
